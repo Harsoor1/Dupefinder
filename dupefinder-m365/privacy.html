@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Privacy Policy — DupeFinder Pro</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; color: #333; line-height: 1.7; }
+    h1   { color: #6c63ff; } h2 { margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <h1>DupeFinder Pro — Privacy Policy</h1>
+  <p>Last updated: 2025</p>
+
+  <h2>What we access</h2>
+  <p>DupeFinder Pro requests read and write access to your Microsoft OneDrive files
+     via the Microsoft Graph API. Specifically, we access:</p>
+  <ul>
+    <li>File names, sizes, and paths</li>
+    <li>File hash values (SHA1 / QuickXorHash) pre-computed by Microsoft</li>
+    <li>Created and modified timestamps</li>
+  </ul>
+  <p><strong>We never download or read the content of your files.</strong>
+     Only metadata is accessed.</p>
+
+  <h2>What we do NOT do</h2>
+  <ul>
+    <li>We do not store any of your file metadata on external servers</li>
+    <li>We do not share your data with third parties</li>
+    <li>We do not read file content — only names, sizes, and hashes</li>
+    <li>All processing happens in your browser session</li>
+  </ul>
+
+  <h2>Deletion</h2>
+  <p>When you choose to delete duplicate files, DupeFinder Pro calls the
+     Microsoft Graph API to move the selected files to your OneDrive Recycle Bin.
+     Files remain recoverable for 30 days. We do not permanently delete any files.</p>
+
+  <h2>Authentication</h2>
+  <p>Authentication is handled entirely by Microsoft via OAuth 2.0.
+     Your Microsoft account credentials are never sent to or stored by DupeFinder Pro.
+     We use the Microsoft Authentication Library (MSAL.js) which is published
+     and maintained by Microsoft.</p>
+
+  <h2>Contact</h2>
+  <p>Questions? Reach us at: your-email@example.com</p>
+</body>
+</html>

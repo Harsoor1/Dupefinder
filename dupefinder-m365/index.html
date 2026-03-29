@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DupeFinder Pro</title>
+  <link rel="stylesheet" href="src/styles.css" />
+
+  <!-- Microsoft Teams JS SDK — for SSO context inside M365 -->
+  <script src="https://res.cdn.office.net/teams-js/2.22.0/js/MicrosoftTeams.min.js"></script>
+
+  <!-- MSAL.js — Microsoft Authentication Library (browser build) -->
+  <script src="https://alcdn.msauth.net/browser/2.39.0/js/msal-browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ── TOP BAR ─────────────────────────── -->
+  <header id="topbar">
+    <div id="brand">
+      <span class="brand-icon">⊛</span>
+      <span class="brand-name">DupeFinder Pro</span>
+      <span class="brand-sub">for OneDrive</span>
+    </div>
+    <div id="user-area">
+      <div id="user-info" class="hidden">
+        <img id="user-avatar" src="" alt="" />
+        <span id="user-name"></span>
+        <span id="user-drive-size" class="badge"></span>
+      </div>
+      <button id="btn-signout" class="btn btn-ghost hidden">Sign out</button>
+    </div>
+  </header>
+
+  <!-- ── PHASE PROGRESS PANEL ───────────────── -->
+  <section id="phase-panel">
+    <div class="phase-block" id="phase1-block">
+      <div class="phase-header">
+        <span class="phase-icon" id="ph1-icon">○</span>
+        <span class="phase-label">Phase 1 — File Listing</span>
+        <span class="phase-count" id="ph1-count"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ph1-fill" id="ph1-bar" style="width:0%"></div>
+      </div>
+      <div class="phase-msg" id="ph1-msg">Waiting…</div>
+    </div>
+
+    <div class="phase-block" id="phase2-block">
+      <div class="phase-header">
+        <span class="phase-icon" id="ph2-icon">○</span>
+        <span class="phase-label">Phase 2 — Hash Grouping</span>
+        <span class="phase-count" id="ph2-count"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ph2-fill" id="ph2-bar" style="width:0%"></div>
+      </div>
+      <div class="phase-msg" id="ph2-msg">Waiting…</div>
+    </div>
+
+    <div class="phase-block" id="phase3-block">
+      <div class="phase-header">
+        <span class="phase-icon" id="ph3-icon">○</span>
+        <span class="phase-label">Phase 3 — Deep Analysis</span>
+        <span class="phase-count" id="ph3-count"></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ph3-fill" id="ph3-bar" style="width:0%"></div>
+      </div>
+      <div class="phase-msg" id="ph3-msg">Waiting…</div>
+    </div>
+  </section>
+
+  <!-- ── STAT BADGES ────────────────────────── -->
+  <section id="stats-row" class="hidden">
+    <div class="stat-badge">
+      <div class="stat-val" id="stat-groups">—</div>
+      <div class="stat-lbl">Duplicate Groups</div>
+    </div>
+    <div class="stat-badge">
+      <div class="stat-val" id="stat-files">—</div>
+      <div class="stat-lbl">Duplicate Files</div>
+    </div>
+    <div class="stat-badge accent">
+      <div class="stat-val" id="stat-wasted">—</div>
+      <div class="stat-lbl">Wasted Space</div>
+    </div>
+  </section>
+
+  <!-- ── MAIN CONTENT ───────────────────────── -->
+  <main id="main-content">
+
+    <!-- SIGN IN VIEW -->
+    <div id="view-signin" class="view-center">
+      <div class="signin-card">
+        <div class="signin-logo">⊛</div>
+        <h1>DupeFinder Pro</h1>
+        <p class="signin-desc">
+          Find duplicate files across your entire OneDrive — no downloads,
+          no waiting. Uses Microsoft's built-in file fingerprints for
+          instant results.
+        </p>
+        <ul class="feature-list">
+          <li>✔ Zero file downloads — scan via Graph API</li>
+          <li>✔ Created &amp; Modified timestamps</li>
+          <li>✔ Wasted space per group</li>
+          <li>✔ Safe one-click deletion</li>
+          <li>✔ Export to CSV</li>
+        </ul>
+        <button id="btn-signin" class="btn btn-primary btn-large">
+          <img src="https://learn.microsoft.com/en-us/azure/active-directory/develop/media/howto-add-branding-in-apps/ms-symbollockup_mssymbol_19.svg"
+               alt="Microsoft" class="ms-logo" />
+          Sign in with Microsoft
+        </button>
+        <p class="signin-note">
+          Only reads your file metadata. No file content is accessed.
+        </p>
+      </div>
+    </div>
+
+    <!-- SCAN VIEW -->
+    <div id="view-scan" class="hidden">
+      <div id="scan-controls">
+        <div id="scan-scope">
+          <label class="scope-label">Scan scope</label>
+          <div class="scope-options">
+            <label class="radio-pill">
+              <input type="radio" name="scope" value="all" checked /> All files
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="scope" value="photos" /> Photos only
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="scope" value="documents" /> Documents only
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="scope" value="folder" /> Specific folder
+            </label>
+          </div>
+          <div id="folder-picker-row" class="hidden">
+            <input type="text" id="folder-path" placeholder="/drive/root:/MyFolder"
+                   class="text-input" />
+          </div>
+        </div>
+        <div id="scan-actions">
+          <button id="btn-scan" class="btn btn-primary">▶ Start Scan</button>
+          <button id="btn-stop" class="btn btn-danger hidden">◼ Stop</button>
+          <button id="btn-export-csv" class="btn btn-success hidden">💾 Export CSV</button>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div id="filter-bar" class="hidden">
+        <input type="text" id="filter-input"
+               placeholder="Filter by file name or path…"
+               class="text-input filter-input" />
+        <span id="filter-count" class="badge"></span>
+      </div>
+
+      <!-- Results table -->
+      <div id="results-area">
+        <div id="results-empty" class="results-placeholder">
+          Add your OneDrive and click Start Scan to find duplicates.
+        </div>
+        <div id="results-list"></div>
+      </div>
+
+      <!-- Bulk actions bar (appears when items are checked) -->
+      <div id="bulk-bar" class="hidden">
+        <span id="bulk-count"></span>
+        <button id="btn-delete-selected" class="btn btn-danger">
+          🗑 Delete Selected
+        </button>
+        <button id="btn-deselect-all" class="btn btn-ghost">✘ Deselect All</button>
+        <span id="bulk-size"></span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── DELETE CONFIRM MODAL ───────────────── -->
+  <div id="modal-overlay" class="hidden">
+    <div id="modal">
+      <h2>⚠ Confirm Deletion</h2>
+      <p id="modal-body"></p>
+      <p class="modal-warning">
+        Files will be moved to the OneDrive Recycle Bin. You can restore them within 30 days.
+      </p>
+      <div class="modal-actions">
+        <button id="modal-confirm" class="btn btn-danger">Delete</button>
+        <button id="modal-cancel"  class="btn btn-ghost">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ──────────────────────────────── -->
+  <div id="toast" class="hidden"></div>
+
+  <script src="src/config.js"></script>
+  <script src="src/auth.js"></script>
+  <script src="src/graph.js"></script>
+  <script src="src/scanner.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

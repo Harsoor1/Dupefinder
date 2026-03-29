@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "YOUR-APP-GUID-HERE",
+  "packageName": "com.dupefinderpro.onedrive",
+  "developer": {
+    "name": "Your Name / Company",
+    "websiteUrl": "https://YOUR-HOSTED-URL.com",
+    "privacyUrl": "https://YOUR-HOSTED-URL.com/privacy.html",
+    "termsOfUseUrl": "https://YOUR-HOSTED-URL.com/terms.html",
+    "mpnId": ""
+  },
+  "name": {
+    "short": "DupeFinder Pro",
+    "full": "DupeFinder Pro — Duplicate File Scanner for OneDrive"
+  },
+  "description": {
+    "short": "Find and remove duplicate files in your OneDrive.",
+    "full": "DupeFinder Pro scans your entire OneDrive for duplicate files using Microsoft Graph's built-in file hashes. No downloads required — scanning happens via API, so it works on any device. See exactly which files are duplicates, how much space they waste, and remove them safely with one click."
+  },
+  "icons": {
+    "color": "assets/icon-color-192.png",
+    "outline": "assets/icon-outline-32.png"
+  },
+  "accentColor": "#6c63ff",
+  "staticTabs": [
+    {
+      "entityId": "dupefinder-main",
+      "name": "DupeFinder Pro",
+      "contentUrl": "https://YOUR-HOSTED-URL.com/index.html",
+      "websiteUrl": "https://YOUR-HOSTED-URL.com/index.html",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["YOUR-HOSTED-URL.com", "login.microsoftonline.com"],
+  "webApplicationInfo": {
+    "id": "YOUR-AZURE-CLIENT-ID",
+    "resource": "https://graph.microsoft.com"
+  },
+  "authorization": {
+    "permissions": {
+      "resourceSpecific": [
+        {
+          "name": "Files.Read.User",
+          "type": "Delegated"
+        }
+      ]
+    }
+  }
+}
